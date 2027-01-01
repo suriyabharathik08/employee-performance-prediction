@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Performance Prediction</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">EP</div>
+        <div>
+          <h1>Employee Performance Prediction</h1>
+          <p class="subtitle">Interactive performance score &amp; rating estimator</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge">Live Web Demo</span>
+        <span class="badge badge-muted">ML Pipeline Included</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-card" aria-labelledby="input-heading">
+      <div class="card-head">
+        <h2 id="input-heading">Employee Profile</h2>
+        <div class="preset-group" aria-label="Quick presets">
+          <button type="button" class="btn-chip" data-preset="high">High Performer</button>
+          <button type="button" class="btn-chip" data-preset="medium">Average</button>
+          <button type="button" class="btn-chip" data-preset="low">At Risk</button>
+        </div>
+      </div>
+
+      <form id="prediction-form" class="form-grid">
+        <label class="field">
+          <span>Department</span>
+          <select id="department" name="department">
+            <option value="Engineering">Engineering</option>
+            <option value="Sales">Sales</option>
+            <option value="Marketing">Marketing</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+            <option value="Operations">Operations</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Education Level</span>
+          <select id="education_level" name="education_level">
+            <option value="Diploma">Diploma</option>
+            <option value="Bachelor" selected>Bachelor</option>
+            <option value="Master">Master</option>
+            <option value="PhD">PhD</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Age <strong id="val-age">30</strong></span>
+          <input type="range" id="age" name="age" min="20" max="60" value="30" />
+        </label>
+
+        <label class="field">
+          <span>Experience (Years) <strong id="val-experience_years">6</strong></span>
+          <input type="range" id="experience_years" name="experience_years" min="0" max="30" value="6" />
+        </label>
+
+        <label class="field">
+          <span>Projects Completed <strong id="val-projects_completed">12</strong></span>
+          <input type="range" id="projects_completed" name="projects_completed" min="1" max="25" value="12" />
+        </label>
+
+        <label class="field">
+          <span>Training Hours <strong id="val-training_hours">48</strong></span>
+          <input type="range" id="training_hours" name="training_hours" min="5" max="120" value="48" />
+        </label>
+
+        <label class="field">
+          <span>Attendance (%) <strong id="val-attendance_pct">94.0%</strong></span>
+          <input type="range" id="attendance_pct" name="attendance_pct" min="60" max="100" step="0.5" value="94" />
+        </label>
+
+        <label class="field">
+          <span>Overtime Hours / Month <strong id="val-overtime_hours">10</strong></span>
+          <input type="range" id="overtime_hours" name="overtime_hours" min="0" max="45" value="10" />
+        </label>
+
+        <label class="field">
+          <span>Job Satisfaction (1–5) <strong id="val-job_satisfaction">4</strong></span>
+          <input type="range" id="job_satisfaction" name="job_satisfaction" min="1" max="5" step="1" value="4" />
+        </label>
+
+        <label class="field">
+          <span>Work-Life Balance (1–5) <strong id="val-work_life_balance">4</strong></span>
+          <input type="range" id="work_life_balance" name="work_life_balance" min="1" max="5" step="1" value="4" />
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Predict Performance</button>
+          <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results-column">
+      <div class="card result-card" aria-live="polite">
+        <div class="card-head">
+          <h2>Predicted Outcome</h2>
+          <span id="rating-pill" class="rating-pill rating-high">High</span>
+        </div>
+
+        <div class="score-showcase">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 120 120" class="gauge" role="img" aria-label="Performance score gauge">
+              <circle cx="60" cy="60" r="50" class="gauge-track"></circle>
+              <circle cx="60" cy="60" r="50" id="gauge-progress" class="gauge-fill"></circle>
+            </svg>
+            <div class="gauge-center">
+              <span id="score-value" class="score-number">84.2</span>
+              <span class="score-unit">/ 100</span>
+            </div>
+          </div>
+
+          <div class="score-summary">
+            <p class="summary-label">Estimated Rating</p>
+            <h3 id="rating-title">High Performer</h3>
+            <p id="rating-description" class="summary-copy">
+              Strong delivery, reliable attendance, and healthy engagement metrics indicate high performance.
+            </p>
+          </div>
+        </div>
+
+        <div class="prob-section">
+          <h3>Rating Confidence Distribution</h3>
+          <div class="prob-row">
+            <div class="prob-meta"><span>High (82+)</span><strong id="prob-high-text">0%</strong></div>
+            <div class="bar-track"><div id="prob-high-bar" class="bar-fill fill-high"></div></div>
+          </div>
+          <div class="prob-row">
+            <div class="prob-meta"><span>Medium (62–81.9)</span><strong id="prob-medium-text">0%</strong></div>
+            <div class="bar-track"><div id="prob-medium-bar" class="bar-fill fill-medium"></div></div>
+          </div>
+          <div class="prob-row">
+            <div class="prob-meta"><span>Low (&lt; 62)</span><strong id="prob-low-text">0%</strong></div>
+            <div class="bar-track"><div id="prob-low-bar" class="bar-fill fill-low"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card drivers-card">
+        <h2>Key Factor Contributions</h2>
+        <div id="drivers-list" class="drivers-list"></div>
+      </div>
+    </section>
+
+    <section class="card table-card full-span" aria-labelledby="dataset-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="dataset-heading">Dataset Snapshot</h2>
+          <p class="card-note">Real sample rows from <code>data/employee_performance.csv</code> (250 synthetic employee records)</p>
+        </div>
+        <div class="stats-strip" id="dataset-stats"></div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Department</th>
+              <th>Exp</th>
+              <th>Education</th>
+              <th>Projects</th>
+              <th>Training</th>
+              <th>Attendance</th>
+              <th>Score</th>
+              <th>Rating</th>
+            </tr>
+          </thead>
+          <tbody id="sample-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Client-side estimator aligned with the scoring logic in <code>src/generate_data.py</code>.
+        For scikit-learn training and Streamlit deployment, run <code>src/train.py</code> and <code>app.py</code>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
