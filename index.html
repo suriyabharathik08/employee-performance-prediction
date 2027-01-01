@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Employee Performance Prediction</title>
+  <title>Employee Performance Prediction — Live AI/ML Demo</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,17 +16,22 @@
         <div class="brand-mark" aria-hidden="true">EP</div>
         <div>
           <h1>Employee Performance Prediction</h1>
-          <p class="subtitle">Interactive performance score &amp; rating estimator</p>
+          <p class="subtitle">Real-time AI/ML estimator &amp; interactive analytics dashboard</p>
         </div>
       </div>
       <div class="header-badges">
-        <span class="badge">Live Web Demo</span>
-        <span class="badge badge-muted">ML Pipeline Included</span>
+        <button type="button" id="sim-toggle-btn" class="btn-live">
+          <span class="live-dot" id="live-dot"></span>
+          <span id="sim-toggle-label">Start Live Stream</span>
+        </button>
+        <button type="button" id="sim-once-btn" class="btn-chip">Simulate 1 Employee</button>
+        <span class="badge badge-muted">Python ML Pipeline</span>
       </div>
     </div>
   </header>
 
   <main class="container main-grid">
+    <!-- Input Panel -->
     <section class="card form-card" aria-labelledby="input-heading">
       <div class="card-head">
         <h2 id="input-heading">Employee Profile</h2>
@@ -107,10 +112,14 @@
       </form>
     </section>
 
+    <!-- Predicted Outcome -->
     <section class="results-column">
       <div class="card result-card" aria-live="polite">
         <div class="card-head">
-          <h2>Predicted Outcome</h2>
+          <div>
+            <h2>Predicted Outcome</h2>
+            <p class="card-note" id="active-source">Manual input — updates instantly</p>
+          </div>
           <span id="rating-pill" class="rating-pill rating-high">High</span>
         </div>
 
@@ -158,6 +167,102 @@
       </div>
     </section>
 
+    <!-- Visualizations Grid -->
+    <section class="card viz-card">
+      <div class="card-head">
+        <div>
+          <h2>Rating Distribution</h2>
+          <p class="card-note">Dataset breakdown (updates live during stream)</p>
+        </div>
+      </div>
+      <div class="donut-layout">
+        <svg id="donut-chart" viewBox="0 0 180 180" class="donut-svg" role="img" aria-label="Rating distribution donut chart"></svg>
+        <div id="donut-legend" class="donut-legend"></div>
+      </div>
+    </section>
+
+    <section class="card viz-card">
+      <div class="card-head">
+        <div>
+          <h2>Department Avg Score</h2>
+          <p class="card-note">Average performance across departments</p>
+        </div>
+      </div>
+      <div id="dept-chart" class="dept-bars"></div>
+    </section>
+
+    <section class="card viz-card">
+      <div class="card-head">
+        <div>
+          <h2>Projects vs. Performance</h2>
+          <p class="card-note">Glowing ring marks the current employee</p>
+        </div>
+      </div>
+      <div class="chart-box">
+        <svg id="scatter-chart" viewBox="0 0 460 220" class="plot-svg" role="img" aria-label="Projects completed versus performance score scatter plot"></svg>
+      </div>
+    </section>
+
+    <section class="card viz-card">
+      <div class="card-head">
+        <div>
+          <h2>Real-Time Score Trend</h2>
+          <p class="card-note">Recent predictions stream (last 20 events)</p>
+        </div>
+        <span id="stream-count" class="stat-chip">Events: <strong>0</strong></span>
+      </div>
+      <div class="chart-box">
+        <svg id="trend-chart" viewBox="0 0 460 220" class="plot-svg" role="img" aria-label="Real-time predicted score trend chart"></svg>
+      </div>
+    </section>
+
+    <!-- Live Prediction Feed -->
+    <section class="card full-span" aria-labelledby="feed-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="feed-heading">Live Prediction Feed</h2>
+          <p class="card-note">Click <strong>Start Live Stream</strong> above to watch real-time predictions flow in</p>
+        </div>
+        <button type="button" id="clear-feed-btn" class="btn-chip">Clear Feed</button>
+      </div>
+      <div id="live-feed" class="feed-list">
+        <p class="feed-empty">No simulated predictions yet. Adjust sliders or click <strong>Start Live Stream</strong> / <strong>Simulate 1 Employee</strong>.</p>
+      </div>
+    </section>
+
+    <!-- Python AI/ML Architecture -->
+    <section class="card full-span">
+      <div class="card-head">
+        <div>
+          <h2>Python AI/ML Pipeline Architecture</h2>
+          <p class="card-note">Included in this repository alongside the live browser demo</p>
+        </div>
+      </div>
+      <div class="pipeline-row">
+        <div class="pipe-step">
+          <span class="pipe-num">1</span>
+          <h3>Data Generation</h3>
+          <code>src/generate_data.py</code>
+          <p>Creates 250 balanced employee records saved in <code>data/employee_performance.csv</code>.</p>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <span class="pipe-num">2</span>
+          <h3>Model Training</h3>
+          <code>src/train.py</code>
+          <p><code>ColumnTransformer</code> + <code>RandomForestClassifier</code> (200 trees, balanced weights).</p>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <span class="pipe-num">3</span>
+          <h3>CLI &amp; Streamlit App</h3>
+          <code>src/predict.py</code> · <code>app.py</code>
+          <p>Predict employee ratings locally with the trained <code>joblib</code> model.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dataset Snapshot -->
     <section class="card table-card full-span" aria-labelledby="dataset-heading">
       <div class="card-head">
         <div>
@@ -190,7 +295,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>
-        Client-side estimator aligned with the scoring logic in <code>src/generate_data.py</code>.
+        Client-side estimator &amp; visualizer aligned with <code>src/generate_data.py</code>.
         For scikit-learn training and Streamlit deployment, run <code>src/train.py</code> and <code>app.py</code>.
       </p>
     </div>
